@@ -27,3 +27,69 @@ Redis Key-Value 는 EX, EXPIRE 커맨드로 유효시간을 정해줄 수도 있
 핸드폰 번호와 IP 주소를 기준으로 요청 횟수를 체크하도록 했고, 이것 역시 Key-Value 타입으로 사용했다.
 
 코드가 반복되는 듯한 느낌이 들어 Hash 타입을 사용할까 했는데, 어쨌든 Hash 를 사용하면 한 Key에서 두 필드를 관리할 수 있어서 좋긴 하겠지만, 필드 관리로 인한 오버헤드가 발생하기 때문에 Key-Value를 사용하는 것이 효율적이라고 판단했다.
+
+<br>
+
+```java
+// 인증번호 발송
+public SingleMessageSentResponse send(HttpServletRequest httpServletRequest, String phoneNumber) {
+    String ipAddress = utilService.getClientIpAddress(httpServletRequest);
+    log.info("핸드폰 번호와 IP 주소로 인증번호 생성 : {}, {}", phoneNumber, ipAddress);
+
+    // 핸드폰 번호, IP 주소로 요청 횟수를 카운트
+    String phoneNumberCountKey = PREFIX_SMS + phoneNumber + SUFFIX_COUNT;
+    String ipAddressCountKey = PREFIX_SMS + ipAddress + SUFFIX_COUNT;
+
+    // 기본적으로 요청 횟수를 1 증가시키고, Key 가 존재하지 않는다면 Key 생성
+    incrementCountAndCheckLimit(phoneNumberCountKey, String.format("핸드폰 번호에 대한 인증번호 요청 횟수를 초과함 : %s", phoneNumberCountKey));
+    incrementCountAndCheckLimit(ipAddressCountKey, String.format("IP 주소에 대한 인증번호 요청 횟수를 초과함 : %s", ipAddressCountKey));
+
+    // 인증번호 생성
+    String verificationCode = generateVerificationCode();
+
+    // 생성한 인증번호를 Key-Value 타입으로 저장
+    String key = PREFIX_SMS + phoneNumber + SUFFIX_CODE;
+    RBucket<String> bucket = redissonClient.getBucket(key);
+    bucket.set(verificationCode, TIME_TO_LIVE, TimeUnit.MINUTES);
+
+    SingleMessageSentResponse response = getSingleMessageSentResponse(phoneNumber, verificationCode);
+    return response;
+}
+
+// 요청 횟수 증가 및 검사
+private void incrementCountAndCheckLimit(String key, String exceptionMessage) {
+    // 요청 횟수를 가져 옴
+    RAtomicLong count = redissonClient.getAtomicLong(key);
+    // 정해진 횟수를 초과하면 예외 발생
+    if (count.get() >= REQUEST_LIMIT) {
+        throw new TooManyRequestsException(exceptionMessage);
+    }
+    // Key 가 존재하면 요청 횟수 1증가
+    if (count.isExists()) {
+        count.incrementAndGet();
+    } else {
+        // Key 가 존재하지 않으면 생성하고, 유효 시간을 24시간으로 한다.
+        count.set(1);
+        Instant expire = Instant.now()
+                .plus(1, ChronoUnit.DAYS);
+        count.expire(expire);
+    }
+}
+
+// 인증번호 검증
+public void verify(VerifyRequest request) {
+    String phoneNumber = request.getPhoneNumber();
+    log.info("인증번호 검증 요청 : {}", phoneNumber);
+
+    String key = PREFIX_SMS + phoneNumber + SUFFIX_CODE;
+    RBucket<String> bucket = redissonClient.getBucket(key);
+
+    if (!bucket.isExists()) {
+        throw new IllegalStateException(String.format("인증번호가 요청되지 않음 : %s", phoneNumber));
+    } else if (!bucket.get().equals(request.getVerificationCode())) {
+        throw new InvalidVerificationCodeException(String.format("인증번호가 일치하지 않음 : %s", phoneNumber));
+    }
+    bucket.delete();
+    log.info("인증 성공 : {}", phoneNumber);
+}
+```
