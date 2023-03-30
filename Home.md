@@ -1,3 +1,12 @@
+## 개요
+- 1인 가구가 증가함에 따라 반려동물 시장 규모도 커지고 있다.
+- 펫 시터와 산책 메이트를 매칭 시켜주는 서비스를 개발한다.
+- 그뿐만 아니라 반려동물 커뮤니티, 버티컬 커머스까지도 확장해나갈 예정이고, 실제 상용화까지 목표로 한다.
+- 기술적인 목표는
+  - 이슈 발생 시, 원인 파악 및 문제 해결
+  - 지속적인 성능 개선, 궁극적으로는 대규모 트래픽에도 견고한 애플리케이션 구현
+  - 추후 커뮤니티와 커머스를 MSA 환경으로 구축
+
 ### [Architecture](https://github.com/iamjunhyeok/pet-sitter-and-walk-mate/wiki/1.-%08Architecture)
 ### [Skills & Environment](https://github.com/iamjunhyeok/pet-sitter-and-walk-mate/wiki/2.-Skills-&-Environment)
 ### [Prototype](https://github.com/iamjunhyeok/pet-sitter-and-walk-mate/wiki/3.-Prototype)
