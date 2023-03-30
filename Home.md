@@ -13,9 +13,7 @@
 - [인증번호 관리 Redis 로 전환](https://github.com/iamjunhyeok/pet-sitter-and-walk-mate/wiki/%EC%9D%B8%EC%A6%9D%EB%B2%88%ED%98%B8-%EA%B4%80%EB%A6%AC-Redis-%EB%A1%9C-%EC%A0%84%ED%99%98)
 
 - [이메일 유효성 검사 전, @Email 검증부터](https://github.com/iamjunhyeok/pet-sitter-and-walk-mate/wiki/%EC%9D%B4%EB%A9%94%EC%9D%BC-%EC%9C%A0%ED%9A%A8%EC%84%B1-%EA%B2%80%EC%82%AC-%EC%A0%84,-@Email-%EA%B2%80%EC%A6%9D%EB%B6%80%ED%84%B0)
-
-<br>
-
+<br><br>
 ## 사용 기술 및 환경
 - Java
 - Spring Boot
@@ -27,15 +25,15 @@
 - Docker
 - Jenkins
 - AWS (EC2, ECR/ECS, RDS, S3/CloudFront)
-
+<br><br>
 ## 아키텍처
 ![image](https://user-images.githubusercontent.com/93698160/227998673-4b7a8ec4-db8a-45ad-8c38-d45ba0f188d6.png)
-
+<br><br>
 ## 프로토타입
 https://ovenapp.io/view/fY9mrvewCVOoRoRI6YmHf0da1DKxhT9f/VpWD5
 <br>
 <br>
 ![image](https://user-images.githubusercontent.com/93698160/227999016-646e755c-0683-421f-b517-cee13d264eec.png)
-
+<br><br>
 ## ERD
 ![image](https://user-images.githubusercontent.com/93698160/227999240-b871d334-f65b-4df1-864e-849aeca78e0a.png)
