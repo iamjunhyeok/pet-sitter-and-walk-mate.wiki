@@ -7,4 +7,4 @@
 
 - [인증번호 관리 Redis 로 전환](https://github.com/iamjunhyeok/pet-sitter-and-walk-mate/wiki/%EC%9D%B8%EC%A6%9D%EB%B2%88%ED%98%B8-%EA%B4%80%EB%A6%AC-Redis-%EB%A1%9C-%EC%A0%84%ED%99%98)
 
-- [유효성 검사 전, @Email 검증부터](https://github.com/iamjunhyeok/pet-sitter-and-walk-mate/wiki/%EC%9C%A0%ED%9A%A8%EC%84%B1-%EA%B2%80%EC%82%AC-%EC%A0%84,-@Email-%EA%B2%80%EC%A6%9D%EB%B6%80%ED%84%B0)
+- [이메일 유효성 검사 전, @Email 검증부터](https://github.com/iamjunhyeok/pet-sitter-and-walk-mate/wiki/%EC%9C%A0%ED%9A%A8%EC%84%B1-%EA%B2%80%EC%82%AC-%EC%A0%84,-@Email-%EA%B2%80%EC%A6%9D%EB%B6%80%ED%84%B0)
