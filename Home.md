@@ -1,7 +1,7 @@
 ## 개요
 - 1인 가구가 증가함에 따라 반려동물 시장 규모도 커지고 있다.
 - 펫 시터와 산책 메이트를 매칭 시켜주는 서비스를 개발한다.
-- 그뿐만 아니라 반려동물 커뮤니티, 버티컬 커머스까지도 확장해나갈 예정이고, 실제 상용화까지 목표로 한다.
+- 그뿐만 아니라 반려동물 커뮤니티, 버티컬 커머스까지도 확장해나갈 예정이고, 상용화까지 목표로 한다.
 - 기술적인 목표는
   - 이슈 발생 시, 원인 파악 및 문제 해결
   - 지속적인 성능 개선, 궁극적으로는 대규모 트래픽에도 견고한 애플리케이션 구현
@@ -18,8 +18,7 @@
 
 - [이메일 유효성 검사 전, @Email 검증부터](https://github.com/iamjunhyeok/pet-sitter-and-walk-mate/wiki/%EC%9D%B4%EB%A9%94%EC%9D%BC-%EC%9C%A0%ED%9A%A8%EC%84%B1-%EA%B2%80%EC%82%AC-%EC%A0%84,-@Email-%EA%B2%80%EC%A6%9D%EB%B6%80%ED%84%B0)
 
-## 아키텍처
-![image](https://user-images.githubusercontent.com/93698160/227998673-4b7a8ec4-db8a-45ad-8c38-d45ba0f188d6.png)
+<br>
 
 ## 사용 기술 및 환경
 - Java
@@ -32,6 +31,9 @@
 - Docker
 - Jenkins
 - AWS (EC2, ECR/ECS, RDS, S3/CloudFront)
+
+## 아키텍처
+![image](https://user-images.githubusercontent.com/93698160/227998673-4b7a8ec4-db8a-45ad-8c38-d45ba0f188d6.png)
 
 ## 프로토타입
 https://ovenapp.io/view/fY9mrvewCVOoRoRI6YmHf0da1DKxhT9f/VpWD5
