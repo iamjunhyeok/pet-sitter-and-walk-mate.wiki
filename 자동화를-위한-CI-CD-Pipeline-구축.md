@@ -153,3 +153,14 @@ sudo systemctl enable jenkins
 
 Jenkins를 서비스로 시작합니다.
 sudo systemctl start jenkins
+
+---
+
+Deploy to EC2
+
+Jenkins 에서 원격 서버에 파일을 전송하고, 명령을 실행할 수 있도록 SSH 플러그인을 설치한다. SSH Agent
+
+SSH Credential 을 설정해준다.
+
+
+
