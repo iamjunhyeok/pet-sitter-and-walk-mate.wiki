@@ -37,10 +37,10 @@
 ![image](https://user-images.githubusercontent.com/93698160/227998673-4b7a8ec4-db8a-45ad-8c38-d45ba0f188d6.png)
 <br><br>
 ## 프로토타입
-https://ovenapp.io/view/fY9mrvewCVOoRoRI6YmHf0da1DKxhT9f/VpWD5
-<br>
-<br>
+###### 프로토타입 링크 : https://ovenapp.io/view/fY9mrvewCVOoRoRI6YmHf0da1DKxhT9f/VpWD5
+
 ![image](https://user-images.githubusercontent.com/93698160/227999016-646e755c-0683-421f-b517-cee13d264eec.png)
-<br><br>
+<br>
 ## ERD
-![pet-sitter-and-walk-mate (6)](https://user-images.githubusercontent.com/93698160/229567124-96940f04-fc01-458d-ad79-b44128d68219.png)
+###### 도메인 : ⚫ User&nbsp;&nbsp;🔵 Pet&nbsp;&nbsp;🟡 Pet sitter&nbsp;&nbsp;🟢 Walking mate&nbsp;&nbsp;🔴 Image&nbsp;&nbsp;🟠 Community
+![pet-sitter-and-walk-mate (7)](https://user-images.githubusercontent.com/93698160/229858339-f6400540-aa4b-436a-aa0e-53ca1a72c7d8.png)
