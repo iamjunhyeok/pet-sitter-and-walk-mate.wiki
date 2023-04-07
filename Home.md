@@ -15,11 +15,11 @@
 
 - [이메일 유효성 검사 전, @Email 검증부터](https://github.com/iamjunhyeok/pet-sitter-and-walk-mate/wiki/%EC%9D%B4%EB%A9%94%EC%9D%BC-%EC%9C%A0%ED%9A%A8%EC%84%B1-%EA%B2%80%EC%82%AC-%EC%A0%84,-@Email-%EA%B2%80%EC%A6%9D%EB%B6%80%ED%84%B0)
 
+- [일대일 관계에서 지연 로딩이 작동하지 않는 문제](https://github.com/iamjunhyeok/pet-sitter-and-walk-mate/wiki/%EC%9D%BC%EB%8C%80%EC%9D%BC-%EA%B4%80%EA%B3%84%EC%97%90%EC%84%9C-%EC%A7%80%EC%97%B0-%EB%A1%9C%EB%94%A9%EC%9D%B4-%EC%9E%91%EB%8F%99%ED%95%98%EC%A7%80-%EC%95%8A%EB%8A%94-%EB%AC%B8%EC%A0%9C)
+
 - [자동화를 위한 CI/CD Pipeline 구축](https://github.com/iamjunhyeok/pet-sitter-and-walk-mate/wiki/%EC%9E%90%EB%8F%99%ED%99%94%EB%A5%BC-%EC%9C%84%ED%95%9C-CI-CD-Pipeline-%EA%B5%AC%EC%B6%95)
 
 - [지속적인 성능 개선을 위한 정적 코드 분석 도구](https://github.com/iamjunhyeok/pet-sitter-and-walk-mate/wiki/%EC%A7%80%EC%86%8D%EC%A0%81%EC%9D%B8-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0%EC%9D%84-%EC%9C%84%ED%95%9C-%EC%A0%95%EC%A0%81-%EC%BD%94%EB%93%9C-%EB%B6%84%EC%84%9D-%EB%8F%84%EA%B5%AC)
-
-- [일대일 관계에서 지연 로딩이 작동하지 않는 문제](https://github.com/iamjunhyeok/pet-sitter-and-walk-mate/wiki/%EC%9D%BC%EB%8C%80%EC%9D%BC-%EA%B4%80%EA%B3%84%EC%97%90%EC%84%9C-%EC%A7%80%EC%97%B0-%EB%A1%9C%EB%94%A9%EC%9D%B4-%EC%9E%91%EB%8F%99%ED%95%98%EC%A7%80-%EC%95%8A%EB%8A%94-%EB%AC%B8%EC%A0%9C)
 <br><br>
 ## 사용 기술 및 환경
 - Java
