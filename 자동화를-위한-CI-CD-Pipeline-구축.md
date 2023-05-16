@@ -62,6 +62,7 @@ New Item -> Pipeline 을 생성하고, 파이프라인 스크립트를 작성해
 대략적인 구조를 잡기 위해 우측의 메뉴를 이용하면 좋다.
 <img width="999" alt="image" src="https://user-images.githubusercontent.com/93698160/229064407-6bd81c6b-836f-479c-a0a5-024ed820449f.png">
 
+```
 pipeline {
     agent any
 
@@ -82,8 +83,8 @@ pipeline {
         }
     }
 }
+```
 
-`
 간단하게 GitHub Repository 에서 프로젝트를 가져와서 빌드하는 것까지만 작성했다.
 
 이미지를 빌드하고, ECR 에 푸시하는 것까지 해보자
@@ -102,6 +103,7 @@ Jenkins 관리 -> Global Tool Configuration -> Docker 를 설정해주었다.
 
 
 파이프라인에 변수에 관련한 내용과 Docker 설정
+```
     tools {
         gradle 'gradle-7.6.1'
         docker 'docker-latest'
@@ -111,16 +113,16 @@ Jenkins 관리 -> Global Tool Configuration -> Docker 를 설정해주었다.
         registry = '589617767566.dkr.ecr.ap-northeast-2.amazonaws.com/pet-repo'
         dockerImage = ''
     }
+```
 
 'Build the image' 단계를 추가했다.
+```
         stage('Build the image') {
             steps {
                 dockerImage = docker.build registry + ":$BUILD_NUMBER"
             }
         }
-
-
-
+```
 
 여기까지 Continuous Delivery 라고 할 수 있고, 자동화가 완료되었다.
 
@@ -130,16 +132,21 @@ SSH 를 이용하여 수행할 것이므로 SSH Agent 플러그인을 설치한�
 
 
 빠른 소프트웨어 업데이트를 수행하려면 다음 명령을 사용하여 소프트웨어 패키지가 인스턴스에서 최신 상태인지 확인하십시오.
+
 sudo yum update –y
 
 다음 명령을 사용하여 Jenkins 저장소를 추가합니다.
+
 sudo wget -O /etc/yum.repos.d/jenkins.repo \ https://pkg.jenkins.io/redhat-stable/jenkins.repo
+
 sudo wget -O /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/redhat/jenkins.repo
 
 
 패키지에서 설치할 수 있도록 Jenkins-CI에서 키 파일을 가져옵니다.
 sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io-2023.key
+
 sudo rpm --import https://pkg.jenkins.io/redhat/jenkins.io-2023.key
+
 sudo yum upgrade
 
 자바17 설치:
@@ -154,17 +161,19 @@ sudo systemctl enable jenkins
 Jenkins를 서비스로 시작합니다.
 sudo systemctl start jenkins
 
----
 
-Deploy to EC2
+Deploy to EC2 단계
 
 Jenkins 에서 원격 서버에 파일을 전송하고, 명령을 실행할 수 있도록 SSH 플러그인을 설치한다. SSH Agent
 
 SSH Credential 을 설정해준다.
 
+Pipeline 에 Deploy 단계를 추가해주고, sshPublisher Script 로 SSH 로 접속한다.
 
----
-대규모 트래픽으로 인한 오토스케일링이 가능하도록 ECR 에 푸시하는 부분까지만 적용하고
+여기서 aws cli 를 이용하여 ecr, docker 인증과 ECR 에 Push 된 이미지를 가져와 컨테이너를 띄우는 것까지 수행해준다.
 
-ECS 를 생성한다.
+```
+aws ecr get-login-password --region ap-northeast-2 | docker login --username AWS --password-stdin <ECR_REPOSITORY>
+docker run -d --name <CONTAINER_NAME> -p 8080:8080 --restart=unless-stopped <ECR_REPOSITORY>:<BUILD_NUMBER>
+```
 
